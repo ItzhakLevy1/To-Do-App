@@ -1345,4 +1345,19 @@ body.is-sorting .task-card:not(.dragging) {
     margin-top: auto;
     padding-top: 1rem;
   }
+
+  /* Allow task description textarea to resize both horizontally and vertically */
+  #editTaskTitle {
+    resize: both;
+    min-width: 100%;
+    max-width: 80vw;
+    min-height: 90px;
+  }
+
+  /* Allow the edit task modal to expand dynamically with the textarea */
+  #editTaskModal .modal-content {
+    width: fit-content;
+    min-width: 500px;
+    max-width: 90vw;
+  }
 }
