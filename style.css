@@ -1345,19 +1345,46 @@ body.is-sorting .task-card:not(.dragging) {
     margin-top: auto;
     padding-top: 1rem;
   }
+}
 
-  /* Allow task description textarea to resize both horizontally and vertically */
-  #editTaskTitle {
+/* Desktop Resizable Edit Task Modal */
+@media (min-width: 769px) {
+  /* Make the entire Edit Task modal resizable both horizontally and vertically */
+  #editTaskModal .modal-content {
     resize: both;
-    min-width: 100%;
-    max-width: 80vw;
-    min-height: 90px;
+    overflow: auto;
+    direction: ltr; /* Fixes Chrome RTL horizontal resize bug */
+    width: 650px; /* Wider comfortable default on desktop */
+    min-width: 450px;
+    max-width: 92vw;
+    min-height: 420px;
+    max-height: 90vh;
+    display: flex;
+    flex-direction: column;
   }
 
-  /* Allow the edit task modal to expand dynamically with the textarea */
-  #editTaskModal .modal-content {
-    width: fit-content;
-    min-width: 500px;
-    max-width: 90vw;
+  /* Restore RTL layout for all content inside the modal */
+  #editTaskModal .modal-header,
+  #editTaskModal .modal-body {
+    direction: rtl;
+  }
+
+  #editTaskModal .modal-body,
+  #editTaskModal #editTaskForm {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+  }
+
+  /* Make the task description group grow vertically when the modal is stretched */
+  #editTaskModal .form-group:has(#editTaskTitle) {
+    flex: 1;
+  }
+
+  #editTaskTitle {
+    flex: 1;
+    width: 100%;
+    min-height: 90px;
+    resize: vertical;
   }
 }
